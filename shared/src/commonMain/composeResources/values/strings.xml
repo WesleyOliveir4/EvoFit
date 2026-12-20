@@ -32,6 +32,13 @@
     <string name="evo_home_exercise_analysis_title">Evolução corporal</string>
     <string name="evo_home_exercise_analysis_card_title">Analise sua evolução</string>
     <string name="evo_home_exercise_analysis_card_desc">Filtre por categoria e veja a evolução detalhada dos seus exercícios ao longo do tempo.</string>
+    <string name="evo_home_trained_days_title">DIAS TREINADOS NO MÊS</string>
+    <string name="evo_home_trained_days_subtitle">dias treinados\nno mês</string>
+    <string name="evo_home_trained_days_comparison">+%1$d vs. mês anterior</string>
+    <string name="evo_home_trained_days_comparison_negative">%1$d vs. mês anterior</string>
+    <string name="evo_home_trained_days_comparison_zero">0 vs. mês anterior</string>
+    <string name="evo_home_calendar_prev_month">Mês anterior</string>
+    <string name="evo_home_calendar_next_month">Próximo mês</string>
 
     <!-- Evo Analytics Strings -->
     <string name="evo_analytics_select_muscle_group">Selecione a categoria</string>

@@ -25,3 +25,16 @@ data class EvoHomeSummary(
     val kmPerWeek: Double,
     val averageWorkoutTime: Int
 )
+
+data class MonthlyTrainingSummary(
+    val year: Int,
+    val month: Int,
+    val monthTitle: String,
+    val trainedDays: Set<Int>,
+    val totalTrainedCount: Int,
+    val comparisonVsPreviousMonth: Int,
+    val canNavigatePrevious: Boolean,
+    val canNavigateNext: Boolean,
+    val daysInMonth: Int,
+    val firstDayOfWeek: Int
+)

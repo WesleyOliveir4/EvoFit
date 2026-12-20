@@ -32,6 +32,7 @@ import com.guaracode.evofit.presentation.ui.feature.evo.home.components.LeastTra
 import com.guaracode.evofit.presentation.ui.feature.evo.home.components.MostEvolvedCard
 import com.guaracode.evofit.presentation.ui.feature.evo.home.components.StrengthGainsCard
 import com.guaracode.evofit.presentation.ui.feature.evo.home.components.StrengthProgressRow
+import com.guaracode.evofit.presentation.ui.feature.evo.home.components.TrainingDaysCalendarCard
 import com.guaracode.evofit.presentation.ui.feature.evo.home.components.WorkoutsCompletedCard
 import com.guaracode.evofit.presentation.ui.feature.evo.home.state.EvoHomeUiState
 import com.guaracode.evofit.presentation.ui.feature.evo.home.tracking.EvoHomeTracker
@@ -46,6 +47,9 @@ import evofit.shared.generated.resources.evo_home_gain_kg_format
 import evofit.shared.generated.resources.evo_home_insufficient_data
 import evofit.shared.generated.resources.evo_home_ranking_format
 import evofit.shared.generated.resources.evo_home_title
+import evofit.shared.generated.resources.evo_home_trained_days_comparison
+import evofit.shared.generated.resources.evo_home_trained_days_comparison_negative
+import evofit.shared.generated.resources.evo_home_trained_days_comparison_zero
 import evofit.shared.generated.resources.evo_period_180_days
 import evofit.shared.generated.resources.evo_period_30_days
 import evofit.shared.generated.resources.evo_period_90_days
@@ -87,6 +91,8 @@ fun EvoHomeScreen(
     EvoHomeContent(
         uiState = uiState,
         onPeriodSelected = { viewModel.onPeriodSelected(it) },
+        onPreviousMonthClick = { viewModel.onPreviousMonthClicked() },
+        onNextMonthClick = { viewModel.onNextMonthClicked() },
         onNavigate = { route ->
             if (route == NavRoutes.MuscleGroupSelection.route) {
                 tracker.trackExerciseAnalyticsCardClicked()
@@ -101,6 +107,8 @@ fun EvoHomeScreen(
 fun EvoHomeContent(
     uiState: EvoHomeUiState,
     onPeriodSelected: (EvoPeriod) -> Unit,
+    onPreviousMonthClick: () -> Unit,
+    onNextMonthClick: () -> Unit,
     onNavigate: (String) -> Unit
 ) {
     Scaffold(
@@ -145,6 +153,28 @@ fun EvoHomeContent(
                             onPeriodSelected(periods[index])
                         }
                     }
+                )
+            }
+
+            val calendarSummary = uiState.monthlyTrainingSummary
+            if (calendarSummary != null) {
+                val comparisonText = when {
+                    calendarSummary.comparisonVsPreviousMonth > 0 -> stringResource(Res.string.evo_home_trained_days_comparison, calendarSummary.comparisonVsPreviousMonth)
+                    calendarSummary.comparisonVsPreviousMonth < 0 -> stringResource(Res.string.evo_home_trained_days_comparison_negative, calendarSummary.comparisonVsPreviousMonth)
+                    else -> stringResource(Res.string.evo_home_trained_days_comparison_zero)
+                }
+
+                TrainingDaysCalendarCard(
+                    monthTitle = calendarSummary.monthTitle,
+                    trainedDays = calendarSummary.trainedDays,
+                    daysInMonth = calendarSummary.daysInMonth,
+                    firstDayOfWeek = calendarSummary.firstDayOfWeek,
+                    totalTrainedCount = calendarSummary.totalTrainedCount,
+                    comparisonText = comparisonText,
+                    canNavigatePrevious = calendarSummary.canNavigatePrevious,
+                    canNavigateNext = calendarSummary.canNavigateNext,
+                    onPreviousMonthClick = onPreviousMonthClick,
+                    onNextMonthClick = onNextMonthClick
                 )
             }
             
@@ -241,6 +271,8 @@ private fun EvoHomeContentPreview() {
                 workoutsCount = 24
             ),
             onPeriodSelected = {},
+            onPreviousMonthClick = {},
+            onNextMonthClick = {},
             onNavigate = {}
         )
     }

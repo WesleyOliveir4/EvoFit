@@ -137,6 +137,7 @@ val domainModule = module {
     factory<GetKmPerWeekUseCase> { GetKmPerWeekUseCaseImpl() }
     factory<GetAverageWorkoutTimeUseCase> { GetAverageWorkoutTimeUseCaseImpl() }
     factory<GetCurrentWeekRangeUseCase> { GetCurrentWeekRangeUseCaseImpl() }
+    factory<GetMonthlyTrainingCalendarUseCase> { GetMonthlyTrainingCalendarUseCaseImpl(get()) }
     factory<GetEvoHomeSummaryUseCase> { GetEvoHomeSummaryUseCaseImpl(get(), get(), get(), get(), get(), get(), get(), get()) }
     factory<FilterTrainedMuscleGroupsUseCase> { FilterTrainedMuscleGroupsUseCaseImpl() }
     factory<GetTrainedMuscleGroupsUseCase> { GetTrainedMuscleGroupsUseCaseImpl(get()) }
@@ -221,7 +222,7 @@ val goalModule = module {
 val evoModule = module {
     single<EvoHomeTracker> { EvoHomeTrackerImpl(get()) }
     single<EvoAnalyticsTracker> { EvoAnalyticsTrackerImpl(get()) }
-    factory { EvoHomeViewModel(get(), get(), get()) }
+    factory { EvoHomeViewModel(get(), get(), get(), get()) }
     factory { EvoAnalyticsViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
 }
 
