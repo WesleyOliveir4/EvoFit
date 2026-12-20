@@ -77,7 +77,7 @@ class WorkoutStartViewModel(
     private fun loadWorkout() {
         viewModelScope.launch {
             val workout = getWorkoutByIdUseCase(workoutId).first()
-            val activeSession = getActiveWorkoutSessionUseCase().first()
+            val activeSession = getActiveWorkoutSessionUseCase.getSync()
             
             workoutDomain = workout
             workout?.let { w ->
@@ -128,7 +128,7 @@ class WorkoutStartViewModel(
 
     private fun startOrResumeTimer() {
         viewModelScope.launch {
-            val activeSession = getActiveWorkoutSessionUseCase().first()
+            val activeSession = getActiveWorkoutSessionUseCase.getSync()
             val startTime = if (activeSession?.workout?.id == workoutId) {
                 activeSession.startTime
             } else {
@@ -140,10 +140,15 @@ class WorkoutStartViewModel(
 
             while (true) {
                 val elapsed = System.currentTimeMillis() - startTime
-                _uiState.update { it.copy(elapsedTime = formatElapsedTime(elapsed)) }
+                val cappedElapsed = elapsed.coerceAtMost(MAX_WORKOUT_DURATION_MILLIS)
+                _uiState.update { it.copy(elapsedTime = formatElapsedTime(cappedElapsed)) }
                 delay(1000)
             }
         }
+    }
+
+    companion object {
+        private const val MAX_WORKOUT_DURATION_MILLIS = 5L * 3600 * 1000 // 5 hours
     }
 
     private fun formatElapsedTime(millis: Long): String {

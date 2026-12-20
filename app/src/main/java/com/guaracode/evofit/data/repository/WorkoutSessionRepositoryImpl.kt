@@ -23,6 +23,12 @@ class WorkoutSessionRepositoryImpl(
         }
     }
 
+    override suspend fun getActiveSessionSync(): WorkoutSession? {
+        return workoutDataSource.getActiveSessionSync()?.let {
+            it.session.toDomain(it.sets)
+        }
+    }
+
     override suspend fun startSession(workoutId: String, startTimeMillis: Long) {
         val sessionEntity = ActiveSessionEntity(
             workoutId = workoutId,

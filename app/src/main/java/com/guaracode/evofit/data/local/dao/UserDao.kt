@@ -334,6 +334,10 @@ abstract class UserDao {
     abstract fun getActiveSessionWithSets(): Flow<ActiveSessionWithSets?>
 
     @Transaction
+    @Query("SELECT * FROM active_session LIMIT 1")
+    abstract suspend fun getActiveSessionWithSetsSync(): ActiveSessionWithSets?
+
+    @Transaction
     open suspend fun updateActiveSession(session: ActiveSessionEntity, sets: List<ActiveSessionSetEntity>) {
         deleteActiveSession()
         insertActiveSession(session)

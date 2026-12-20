@@ -116,7 +116,7 @@ class WorkoutPreviewViewModel(
 
     fun onStartWorkoutClicked(onProceed: () -> Unit) {
         viewModelScope.launch {
-            val hasActiveSession = getActiveWorkoutSessionUseCase().first() != null
+            val hasActiveSession = getActiveWorkoutSessionUseCase.getSync() != null
             if (hasActiveSession) {
                 _uiState.update { it.copy(hasActiveSessionConflict = true) }
             } else {
@@ -139,7 +139,7 @@ class WorkoutPreviewViewModel(
 
     fun onDeleteClicked() {
         viewModelScope.launch {
-            val activeSession = getActiveWorkoutSessionUseCase().first()
+            val activeSession = getActiveWorkoutSessionUseCase.getSync()
             if (activeSession != null && activeSession.workout.id == workoutId) {
                 _uiState.update { it.copy(showDeleteBlockedDialog = true) }
             } else {
@@ -166,7 +166,7 @@ class WorkoutPreviewViewModel(
 
     fun onEditClicked(onProceed: () -> Unit) {
         viewModelScope.launch {
-            val activeSession = getActiveWorkoutSessionUseCase().first()
+            val activeSession = getActiveWorkoutSessionUseCase.getSync()
             if (activeSession != null && activeSession.workout.id == workoutId) {
                 _uiState.update { it.copy(showEditBlockedDialog = true) }
             } else {

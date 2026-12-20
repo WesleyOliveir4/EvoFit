@@ -7,10 +7,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 
 interface GetActiveWorkoutSessionUseCase {
     operator fun invoke(): Flow<ActiveWorkoutSession?>
+    suspend fun getSync(): ActiveWorkoutSession?
 }
 
 class GetActiveWorkoutSessionUseCaseImpl(
@@ -31,5 +33,15 @@ class GetActiveWorkoutSessionUseCaseImpl(
                 )
             }
         }
+    }
+
+    override suspend fun getSync(): ActiveWorkoutSession? {
+        val session = sessionRepository.getActiveSessionSync() ?: return null
+        val workout = workoutRepository.getWorkoutById(session.workoutId).firstOrNull() ?: return null
+        return ActiveWorkoutSession(
+            workout = workout,
+            startTime = session.startTime,
+            completedSets = session.completedSets
+        )
     }
 }

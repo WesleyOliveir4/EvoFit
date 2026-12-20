@@ -48,6 +48,7 @@ interface WorkoutLocalDataSource {
 
     // Active Session
     fun getActiveSession(): Flow<ActiveSessionWithSets?>
+    suspend fun getActiveSessionSync(): ActiveSessionWithSets?
     suspend fun insertActiveSession(session: ActiveSessionEntity, sets: List<ActiveSessionSetEntity>)
     suspend fun deleteActiveSession()
 }
@@ -118,6 +119,8 @@ class WorkoutLocalDataSourceImpl(
     override suspend fun markWorkoutDoneSynced(id: String) = userDao.markWorkoutDoneSynced(id)
 
     override fun getActiveSession(): Flow<ActiveSessionWithSets?> = userDao.getActiveSessionWithSets()
+
+    override suspend fun getActiveSessionSync() = userDao.getActiveSessionWithSetsSync()
 
     override suspend fun insertActiveSession(session: ActiveSessionEntity, sets: List<ActiveSessionSetEntity>) {
         userDao.updateActiveSession(session, sets)
