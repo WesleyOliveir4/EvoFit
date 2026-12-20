@@ -40,6 +40,7 @@ import com.guaracode.evofit.presentation.model.ActiveSessionUIModel
 import com.guaracode.evofit.presentation.model.WorkoutHistoryUIModel
 import com.guaracode.evofit.presentation.model.WorkoutUIModel
 import com.guaracode.evofit.presentation.ui.feature.components.AppBottomNavigation
+import com.guaracode.evofit.presentation.ui.feature.components.BackHandler
 import com.guaracode.evofit.presentation.ui.feature.workout.components.training.*
 import com.guaracode.evofit.presentation.ui.feature.workout.home.tracking.WorkoutHomeTracker
 import com.guaracode.evofit.presentation.ui.feature.workout.home.viewmodel.WorkoutViewModel
@@ -76,6 +77,8 @@ fun WorkoutScreen(
     }
     val isOnline by viewModel.isOnline.collectAsState()
     var showOfflineToast by remember { mutableStateOf(false) }
+
+    BackHandler { /* Do nothing to prevent back navigation from home screen */ }
 
     LaunchedEffect(Unit) {
         viewModel.showOfflineToast.collect { show ->

@@ -87,7 +87,11 @@ fun AppBottomNavigation(
     ) {
         NavigationBarItem(
             selected = currentRoute == NavRoutes.Home.route,
-            onClick = { onNavigate(NavRoutes.Home.route) },
+            onClick = {
+                if (currentRoute != NavRoutes.Home.route) {
+                    onNavigate(NavRoutes.Home.route)
+                }
+            },
             icon = { Icon(ImageVector.vectorResource(id = R.drawable.ic_dumbbell), contentDescription = stringResource(R.string.nav_training)) },
             label = { Text(stringResource(R.string.nav_training)) },
             colors = NavigationBarItemDefaults.colors(
@@ -100,7 +104,11 @@ fun AppBottomNavigation(
         )
         NavigationBarItem(
             selected = currentRoute == NavRoutes.Evo.route,
-            onClick = { onNavigate(NavRoutes.Evo.route) },
+            onClick = {
+                if (currentRoute != NavRoutes.Evo.route) {
+                    onNavigate(NavRoutes.Evo.route)
+                }
+            },
             icon = { Icon(Icons.AutoMirrored.Filled.TrendingUp, contentDescription = stringResource(R.string.nav_evo)) },
             label = { Text(stringResource(R.string.nav_evo)) },
             colors = NavigationBarItemDefaults.colors(
@@ -113,7 +121,11 @@ fun AppBottomNavigation(
         )
         NavigationBarItem(
             selected = currentRoute == NavRoutes.Profile.route,
-            onClick = { onNavigate(NavRoutes.Profile.route) },
+            onClick = {
+                if (currentRoute != NavRoutes.Profile.route) {
+                    onNavigate(NavRoutes.Profile.route)
+                }
+            },
             icon = { Icon(Icons.Default.Person, contentDescription = stringResource(R.string.nav_profile)) },
             label = { Text(stringResource(R.string.nav_profile)) },
             colors = NavigationBarItemDefaults.colors(

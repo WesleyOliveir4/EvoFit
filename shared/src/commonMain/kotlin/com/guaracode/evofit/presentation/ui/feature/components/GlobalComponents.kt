@@ -51,7 +51,11 @@ fun AppBottomNavigation(
     ) {
         NavigationBarItem(
             selected = currentRoute == "home",
-            onClick = { onNavigate("home") },
+            onClick = {
+                if (currentRoute != "home") {
+                    onNavigate("home")
+                }
+            },
             icon = { Icon(vectorResource(Res.drawable.ic_dumbbell), contentDescription = "Treino") },
             label = { Text("Treino") },
             colors = NavigationBarItemDefaults.colors(
@@ -64,7 +68,11 @@ fun AppBottomNavigation(
         )
         NavigationBarItem(
             selected = currentRoute == "evo",
-            onClick = { onNavigate("evo") },
+            onClick = {
+                if (currentRoute != "evo") {
+                    onNavigate("evo")
+                }
+            },
             icon = { Icon(Icons.AutoMirrored.Filled.TrendingUp, contentDescription = "Evo") },
             label = { Text("Evo") },
             colors = NavigationBarItemDefaults.colors(
@@ -77,7 +85,11 @@ fun AppBottomNavigation(
         )
         NavigationBarItem(
             selected = currentRoute == "profile",
-            onClick = { onNavigate("profile") },
+            onClick = {
+                if (currentRoute != "profile") {
+                    onNavigate("profile")
+                }
+            },
             icon = { Icon(Icons.Default.Person, contentDescription = "Perfil") },
             label = { Text("Perfil") },
             colors = NavigationBarItemDefaults.colors(
