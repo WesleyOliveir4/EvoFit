@@ -89,6 +89,7 @@ kotlin {
             implementation(libs.firebase.auth)
             implementation(libs.androidx.core.splashscreen)
             implementation(libs.coil.compose)
+            implementation(compose.uiTooling)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -101,6 +102,7 @@ dependencies {
     add("kspIosX64", libs.androidx.room.compiler)
     add("kspIosArm64", libs.androidx.room.compiler)
     add("kspIosSimulatorArm64", libs.androidx.room.compiler)
+    debugImplementation(libs.androidx.compose.ui.tooling)
 }
 
 android {
@@ -115,5 +117,6 @@ android {
     }
     buildFeatures {
         buildConfig = true
+        compose = true
     }
 }
