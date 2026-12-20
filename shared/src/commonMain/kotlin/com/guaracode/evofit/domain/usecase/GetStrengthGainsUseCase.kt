@@ -32,12 +32,12 @@ class GetStrengthGainsUseCaseImpl : GetStrengthGainsUseCase {
         val strengthGainsList = mutableListOf<StrengthGain>()
 
         exercisesLoads.forEach { (exerciseId, loads) ->
-            if (loads.size > 10) {
+            if (loads.size >= 3) {
                 val sortedLoads = loads.sorted()
-                val thirdLowest = sortedLoads[2]
-                val thirdHighest = sortedLoads[sortedLoads.size - 3]
+                val secondLowest = sortedLoads[1]
+                val secondHighest = sortedLoads[sortedLoads.size - 2]
                 
-                val gainKg = thirdHighest - thirdLowest
+                val gainKg = secondHighest - secondLowest
                 strengthGainsList.add(
                     StrengthGain(
                         exerciseName = exerciseNames[exerciseId] ?: "Exercício",
