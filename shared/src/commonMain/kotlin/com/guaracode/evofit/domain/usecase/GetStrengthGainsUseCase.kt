@@ -38,12 +38,14 @@ class GetStrengthGainsUseCaseImpl : GetStrengthGainsUseCase {
                 val secondHighest = sortedLoads[sortedLoads.size - 2]
                 
                 val gainKg = secondHighest - secondLowest
-                strengthGainsList.add(
-                    StrengthGain(
-                        exerciseName = exerciseNames[exerciseId] ?: "Exercício",
-                        gainKg = gainKg
+                if (gainKg > 0) {
+                    strengthGainsList.add(
+                        StrengthGain(
+                            exerciseName = exerciseNames[exerciseId] ?: "Exercício",
+                            gainKg = gainKg
+                        )
                     )
-                )
+                }
             }
         }
 

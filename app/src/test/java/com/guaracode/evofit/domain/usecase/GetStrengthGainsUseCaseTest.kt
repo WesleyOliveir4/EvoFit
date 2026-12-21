@@ -71,4 +71,31 @@ class GetStrengthGainsUseCaseTest {
         assertEquals("Supino", result?.first()?.exerciseName)
         assertEquals(10.0, result?.first()?.gainKg ?: 0.0, 0.01)
     }
+
+    @Test
+    fun `when exercise gain is 0, should not include in strength gains`() {
+        val mg = MuscleGroup("1", "Peito", MuscleGroupType.CHEST, ExerciseCategory.STRENGTH)
+        val loads = listOf(20.0, 20.0, 20.0, 20.0)
+        val history = loads.mapIndexed { index, load ->
+            WorkoutDone(
+                id = "$index",
+                exercisesByGroup = listOf(
+                    WorkoutGroup(
+                        muscleGroupId = "1",
+                        muscleGroup = mg,
+                        exercises = listOf(
+                            WorkoutExercise(
+                                exerciseId = "ex1",
+                                sets = listOf(ExerciseSet(exerciseName = "Supino", setNumber = 1, load = load))
+                            )
+                        )
+                    )
+                )
+            )
+        }
+
+        val result = useCase(history)
+
+        assertNull(result)
+    }
 }
