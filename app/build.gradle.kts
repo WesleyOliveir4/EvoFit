@@ -114,6 +114,16 @@ android {
         buildConfig = true
     }
 
+    applicationVariants.all {
+        val variant = this
+        outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            val flavorPrefix = if (variant.flavorName == "production") "prod" else variant.flavorName
+            val versionNameStr = if (variant.flavorName == "staging") "${getPublishVersionName()}-staging" else getPublishVersionName()
+            output.outputFileName = "evofit-$flavorPrefix-${getPublishVersionCode()}-$versionNameStr-${variant.buildType.name}.apk"
+        }
+    }
+
     sourceSets {
         getByName("main") {
             res.srcDirs(
@@ -236,9 +246,9 @@ tasks.register("GenerateApkRelease") {
         val customName = "evofit-prod-${getPublishVersionCode()}-${getPublishVersionName()}-release.apk"
         val destinationFile = File(outputDir, customName)
         val apkDir = layout.buildDirectory.dir("outputs/apk/production/release").get().asFile
-        val defaultApk = File(apkDir, "app-production-release.apk")
-        if (defaultApk.exists()) {
-            defaultApk.copyTo(destinationFile, overwrite = true)
+        val sourceApk = apkDir.listFiles()?.find { it.name.endsWith(".apk") } ?: File(apkDir, customName)
+        if (sourceApk.exists()) {
+            sourceApk.copyTo(destinationFile, overwrite = true)
             println("🚀 APK de produção gerado em: ${destinationFile.absolutePath}")
         }
     }
@@ -252,12 +262,13 @@ tasks.register("GenerateApkStaging") {
     doLast {
         val outputDir = rootProject.file("outputs")
         if (!outputDir.exists()) outputDir.mkdirs()
-        val customName = "evofit-staging-${getPublishVersionCode()}-${getPublishVersionName()}-release.apk"
+        val stagingVersionName = "${getPublishVersionName()}-staging"
+        val customName = "evofit-staging-${getPublishVersionCode()}-$stagingVersionName-release.apk"
         val destinationFile = File(outputDir, customName)
         val apkDir = layout.buildDirectory.dir("outputs/apk/staging/release").get().asFile
-        val defaultApk = File(apkDir, "app-staging-release.apk")
-        if (defaultApk.exists()) {
-            defaultApk.copyTo(destinationFile, overwrite = true)
+        val sourceApk = apkDir.listFiles()?.find { it.name.endsWith(".apk") } ?: File(apkDir, customName)
+        if (sourceApk.exists()) {
+            sourceApk.copyTo(destinationFile, overwrite = true)
             println("🚀 APK de staging gerado em: ${destinationFile.absolutePath}")
         }
     }
@@ -290,7 +301,8 @@ tasks.register("GenerateAabStaging") {
     doLast {
         val outputDir = rootProject.file("outputs")
         if (!outputDir.exists()) outputDir.mkdirs()
-        val customName = "evofit-staging-${getPublishVersionCode()}-${getPublishVersionName()}-release.aab"
+        val stagingVersionName = "${getPublishVersionName()}-staging"
+        val customName = "evofit-staging-${getPublishVersionCode()}-$stagingVersionName-release.aab"
         val destinationFile = File(outputDir, customName)
         val bundleDir = layout.buildDirectory.dir("outputs/bundle/stagingRelease").get().asFile
         val defaultBundle = File(bundleDir, "app-staging-release.aab")
