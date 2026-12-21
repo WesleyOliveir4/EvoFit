@@ -631,7 +631,7 @@ fun TrainingDaysCalendarCard(
             ) {
                 // Calendar Grid Column
                 Column(
-                    modifier = Modifier.weight(1.3f),
+                    modifier = Modifier.weight(1.5f),
                     verticalArrangement = Arrangement.spacedBy(Dimens.SpacingExtraSmall)
                 ) {
                     // Weekday headers (D S T Q Q S S)

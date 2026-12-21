@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
 
 class WorkoutRepositoryImpl(
     private val workoutDataSource: WorkoutLocalDataSource,
@@ -203,23 +204,60 @@ class WorkoutRepositoryImpl(
         }
     }
 
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     override fun getWorkoutDoneHistory(userId: String): Flow<List<WorkoutDone>> {
-        val muscleGroups = exerciseDataSource.getAllMuscleGroups().map { it.toDomain() }
-        val exerciseNames = exerciseDataSource.getAllExercises().associate { it.id to it.name }
-        val resolver = { id: String -> exerciseNames[id] ?: "" }
-        
-        return workoutDataSource.getAllWorkoutDoneHistory(userId).map { list ->
-            list.map { it.toDomain(muscleGroups, resolver) }
-        }
+        return getWorkoutDoneHistory(userId, Int.MAX_VALUE)
     }
 
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     override fun getWorkoutDoneHistory(userId: String, limit: Int): Flow<List<WorkoutDone>> {
-        val muscleGroups = exerciseDataSource.getAllMuscleGroups().map { it.toDomain() }
-        val exerciseNames = exerciseDataSource.getAllExercises().associate { it.id to it.name }
-        val resolver = { id: String -> exerciseNames[id] ?: "" }
-        
-        return workoutDataSource.getAllWorkoutDoneHistory(userId).map { list ->
-            list.take(limit).map { it.toDomain(muscleGroups, resolver) }
+        return flow {
+            // Check legacy history (summary) and migrate any items into workout_done table
+            try {
+                val legacyHistory = workoutDataSource.getWorkoutDoneHistory(userId).firstOrNull()
+                if (legacyHistory != null && legacyHistory.history.isNotEmpty()) {
+                    println("EvoFit_Debug: Found ${legacyHistory.history.size} legacy workouts in summary. Migrating to workout_done table...")
+                    val currentMillis = Clock.System.now().toEpochMilliseconds()
+                    val migratedHistory = legacyHistory.history.map { workout ->
+                        if (workout.createdAt == 0L || workout.createdAt > currentMillis - 1000) {
+                            val timestamp = DateMapper.parseDateUtc(workout.date) ?: workout.createdAt
+                            workout.copy(createdAt = timestamp)
+                        } else workout
+                    }
+
+                    migratedHistory.forEach { workout ->
+                        try {
+                            workoutDataSource.insertWorkoutDone(workout.toEntity())
+                            println("EvoFit_Debug: Migrated legacy workout id=${workout.id}, name=${workout.name}")
+                        } catch (e: Exception) {
+                            crashReporter.recordException(e)
+                        }
+                    }
+
+                    // Clear legacy summary so migration doesn't run repeatedly
+                    scope.launch {
+                        try {
+                            workoutDataSource.insertWorkoutDoneHistory(legacyHistory.copy(history = emptyList()))
+                            workoutRemoteDataSource.deleteOldHistorySummary(userId)
+                        } catch (e: Exception) {
+                            crashReporter.recordException(e)
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                crashReporter.recordException(e)
+            }
+
+            emit(Unit)
+        }.flatMapLatest {
+            val muscleGroups = exerciseDataSource.getAllMuscleGroups().map { it.toDomain() }
+            val exerciseNames = exerciseDataSource.getAllExercises().associate { it.id to it.name }
+            val resolver = { id: String -> exerciseNames[id] ?: "" }
+
+            workoutDataSource.getAllWorkoutDoneHistory(userId).map { list ->
+                val domainList = list.map { it.toDomain(muscleGroups, resolver) }
+                if (limit == Int.MAX_VALUE) domainList else domainList.take(limit)
+            }
         }
     }
 
@@ -229,6 +267,7 @@ class WorkoutRepositoryImpl(
         val resolver = { id: String -> exerciseNames[id] ?: "" }
 
         return workoutDataSource.getAllWorkoutDoneHistory(userId).map { list ->
+            println("${list.size} + wesley")
             list.filter { it.createdAt >= sinceTimestamp }.map { it.toDomain(muscleGroups, resolver) }
         }
     }

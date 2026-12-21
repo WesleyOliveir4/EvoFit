@@ -322,9 +322,9 @@ fun WorkoutStartContent(
                         isExpanded = expandedWorkoutExerciseIds.contains(exercise.workoutExerciseId),
                         onExpandClick = {
                             expandedWorkoutExerciseIds = if (expandedWorkoutExerciseIds.contains(exercise.workoutExerciseId)) {
-                                expandedWorkoutExerciseIds - exercise.workoutExerciseId
+                                emptySet()
                             } else {
-                                expandedWorkoutExerciseIds + exercise.workoutExerciseId
+                                setOf(exercise.workoutExerciseId)
                             }
                         },
                         onToggleSetDone = onToggleSetDone,
