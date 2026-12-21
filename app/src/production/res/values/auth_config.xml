@@ -1,0 +1,4 @@
+<resources>
+    <!-- ID do cliente Web configurado no console do Firebase (evofit-production) -->
+    <string name="default_web_client_id" translatable="false">382133495786-ovjdsf7vj107gk5ah8kl06uu3vdjedsr.apps.googleusercontent.com</string>
+</resources>

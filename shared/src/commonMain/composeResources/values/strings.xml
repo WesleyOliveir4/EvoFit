@@ -1,0 +1,403 @@
+<resources>
+    <string name="app_name">EvoFit</string>
+    <string name="welcome">Bem-vindo ao EvoFit</string>
+
+    <!-- Evo Period Strings -->
+    <string name="evo_period_30_days">1 mês</string>
+    <string name="evo_period_90_days">3 meses</string>
+    <string name="evo_period_180_days">6 meses</string>
+    <string name="evo_period_all_time">Tudo</string>
+
+    <!-- Evo Home Strings -->
+    <string name="evo_home_title">Evo</string>
+    <string name="evo_home_filter_period_3_months">3 meses</string>
+    <string name="evo_home_filter_description">Mudar período</string>
+    <string name="evo_home_strength_title">TOP GANHOS DE FORÇA</string>
+    <string name="evo_home_most_evolved_title">MAIOR EVOLUÇÃO</string>
+    <string name="evo_home_workouts_title">TREINOS</string>
+    <string name="evo_home_workouts_completed">concluídos</string>
+    <string name="evo_home_ranking_format">%1$dº</string>
+    <string name="evo_home_gain_kg_format">+%1$s kg</string>
+    <string name="evo_home_empty_value">---</string>
+    <string name="evo_home_evolution_percentage_format">+%1$s%</string>
+    <string name="evo_home_insufficient_data">Dados insuficientes para este período</string>
+    <string name="evo_home_least_trained_title">GRUPO MENOS TREINADO</string>
+    <string name="evo_home_sessions_count">%1$d sessões</string>
+    <string name="evo_home_km_per_week_title">KM POR SEMANA</string>
+    <string name="evo_home_average_label">média</string>
+    <string name="evo_home_avg_time_title">TEMPO MÉDIO POR DIA</string>
+    <string name="evo_home_per_session_label">por sessão</string>
+    <string name="evo_home_km_value">%1$s km</string>
+    <string name="evo_home_time_value">%1$d min</string>
+    <string name="evo_home_exercise_analysis_title">Evolução corporal</string>
+    <string name="evo_home_exercise_analysis_card_title">Analise sua evolução</string>
+    <string name="evo_home_exercise_analysis_card_desc">Filtre por categoria e veja a evolução detalhada dos seus exercícios ao longo do tempo.</string>
+    <string name="evo_home_trained_days_title">DIAS TREINADOS NO MÊS</string>
+    <string name="evo_home_trained_days_subtitle">dias treinados\nno mês</string>
+    <string name="evo_home_trained_days_comparison">+%1$d vs. mês anterior</string>
+    <string name="evo_home_trained_days_comparison_negative">%1$d vs. mês anterior</string>
+    <string name="evo_home_trained_days_comparison_zero">0 vs. mês anterior</string>
+    <string name="evo_home_calendar_prev_month">Mês anterior</string>
+    <string name="evo_home_calendar_next_month">Próximo mês</string>
+
+    <!-- Evo Analytics Strings -->
+    <string name="evo_analytics_select_muscle_group">Selecione a categoria</string>
+    <string name="evo_analytics_select_exercise">Selecione um exercício</string>
+    <string name="evo_analytics_back_desc">Voltar</string>
+    <string name="evo_analytics_empty_history">Nenhum grupo muscular treinado ainda.</string>
+    <string name="evo_analytics_records_format">%1$d registros</string>
+    <string name="analytics_body_weight">Peso Corporal</string>
+    <string name="analytics_no_exercises_found">Nenhum exercício encontrado.</string>
+    <string name="analytics_detail_subtitle">Análise de evolução</string>
+    <string name="analytics_detail_record_max">Recorde máximo</string>
+    <string name="analytics_detail_record_weight_max">Peso Máximo</string>
+    <string name="analytics_detail_record_weight_min">Peso Mínimo</string>
+    <string name="analytics_detail_record_distance">Recorde distância</string>
+    <string name="analytics_detail_record_time">Recorde tempo</string>
+    <string name="analytics_detail_record_reps">Recorde repetições</string>
+    <string name="analytics_detail_avg_speed">Velocidade média</string>
+    <string name="analytics_detail_total_sets">Total de séries</string>
+    <string name="analytics_detail_first_record">Primeiro registro</string>
+    <string name="analytics_detail_last_record">Último registro</string>
+    <string name="analytics_chart_tab_load">Carga</string>
+    <string name="analytics_chart_tab_volume">Volume</string>
+    <string name="analytics_chart_tab_distance">Distância</string>
+    <string name="analytics_chart_tab_speed">Velocidade</string>
+    <string name="analytics_chart_average_label">Média • %1$s</string>
+    <string name="analytics_chart_empty_history">Nenhum registro</string>
+    <string name="analytics_unit_kg">kg</string>
+    <string name="analytics_unit_vol">vol</string>
+    <string name="analytics_unit_km">km</string>
+    <string name="analytics_unit_kmh">km/h</string>
+    <string name="analytics_unit_reps">reps</string>
+    <string name="analytics_unit_hours_format">%1$dh %2$02dm</string>
+    <string name="analytics_unit_minutes_format">%1$dm</string>
+
+    <!-- Onboarding Strings -->
+    <string name="onboarding_button_continue">Continuar</string>
+    <string name="onboarding_back">Voltar</string>
+    <string name="onboarding_welcome_title">Bem-vindo ao</string>
+    <string name="onboarding_welcome_highlight">EvoFit</string>
+    <string name="onboarding_welcome_description">Vamos configurar seu perfil para acompanhar sua evolução.</string>
+    <string name="onboarding_welcome_button_start">Começar</string>
+    <string name="onboarding_user_data_title">Seus dados</string>
+    <string name="onboarding_user_data_description">Precisamos de algumas informações para personalizar sua experiência.</string>
+    <string name="onboarding_user_data_label_name">Nome</string>
+    <string name="onboarding_user_data_label_name_example">Ex: João Silva</string>
+    <string name="onboarding_user_data_label_birth_date">Data de nascimento</string>
+    <string name="onboarding_user_data_label_birth_date_example">Ex: 01/01/2000</string>
+    <string name="onboarding_user_data_label_age">Idade</string>
+    <string name="onboarding_user_data_label_age_example">Ex: 25</string>
+    <string name="onboarding_user_data_label_weight">Peso (kg)</string>
+    <string name="onboarding_user_data_label_height">Altura (cm)</string>
+    <string name="onboarding_weight_title">Qual seu peso?</string>
+    <string name="onboarding_weight_description">Isso nos ajuda a calcular suas calorias e progresso.</string>
+    <string name="onboarding_height_title">Qual sua altura?</string>
+    <string name="onboarding_height_description">Usamos sua altura para calcular seu IMC e metas.</string>
+    <string name="onboarding_goals_title">Suas metas</string>
+    <string name="onboarding_goals_description">Quais metas deseja atingir?</string>
+    <string name="onboarding_goals_button_skip">Pular por enquanto</string>
+    <string name="onboarding_summary_title">Tudo pronto!</string>
+    <string name="onboarding_summary_description">Seu perfil está configurado.</string>
+    <string name="onboarding_summary_label_summary">RESUMO</string>
+    <string name="onboarding_summary_label_name">Nome</string>
+    <string name="onboarding_summary_label_birth_date">Nascimento</string>
+    <string name="onboarding_summary_label_weight">Peso</string>
+    <string name="onboarding_summary_label_height">Altura</string>
+    <string name="onboarding_summary_label_goals">Metas Definidas</string>
+    <string name="onboarding_summary_value_age">%1$s anos</string>
+    <string name="onboarding_summary_value_weight">%1$s kg</string>
+    <string name="onboarding_summary_value_height">%1$s cm</string>
+    <string name="onboarding_summary_button_start_training">Começar a Treinar</string>
+    <string name="onboarding_component_remove_goal">Remover Meta</string>
+    <string name="onboarding_component_add_new_goal">Adicionar meta</string>
+
+    <!-- Profile Strings -->
+    <string name="nav_profile">Perfil</string>
+    <string name="profile_my_account">MINHA CONTA</string>
+    <string name="profile_section_logout">SAIR</string>
+    <string name="profile_user_data">Dados do Usuário</string>
+    <string name="profile_personal_goals">Metas Pessoais</string>
+    <string name="profile_statistics">ESTATÍSTICAS</string>
+    <string name="profile_stats_records">Recordes</string>
+    <string name="profile_stats_goals">Metas</string>
+    <string name="profile_user_summary_format">%1$s anos   •   %2$s kg</string>
+    <string name="profile_logout">Sair da Conta</string>
+
+    <!-- Logout Dialog -->
+    <string name="logout_dialog_title">Sair da conta?</string>
+    <string name="logout_dialog_message">Tem certeza que deseja sair da sua conta? Você precisará entrar novamente para acessar seus treinos.</string>
+    <string name="logout_dialog_confirm">Sair</string>
+    <string name="logout_dialog_cancel">Cancelar</string>
+
+    <!-- Goal Category Labels -->
+    <string name="goal_category_label_strength">Força</string>
+    <string name="goal_category_label_cardio">Cardio</string>
+    <string name="goal_category_label_weight">Peso</string>
+
+    <!-- Goal Wizard Strings -->
+    <string name="goal_dialog_title_new">Nova Meta</string>
+    <string name="goal_dialog_title_complete">Completar Meta</string>
+    <string name="goal_dialog_close">Fechar</string>
+    <string name="goal_dialog_choose_type">Escolha o tipo da sua meta:</string>
+    <string name="goal_category_strength">Aumentar força</string>
+    <string name="goal_category_resistance">Melhorar resistência</string>
+    <string name="goal_category_weight_loss">Perder peso</string>
+    <string name="goal_category_muscle_gain">Ganhar massa</string>
+    <string name="goal_step_muscle_group">Qual grupo muscular?</string>
+    <string name="goal_step_exercise">Qual exercício?</string>
+    <string name="goal_step_reps">Meta de repetições:</string>
+    <string name="goal_step_time">Meta de tempo (min):</string>
+    <string name="goal_step_weight">Meta de quilos:</string>
+    <string name="goal_step_cardio_distance">Distância aproximada:</string>
+    <string name="goal_unit_reps">reps</string>
+    <string name="goal_unit_min">min</string>
+    <string name="goal_unit_kg">kg</string>
+    <string name="goal_unit_km">km</string>
+    <string name="goal_search_placeholder">Buscar exercício...</string>
+
+    <!-- Personal Goals Strings -->
+    <string name="profile_goals_title">Metas Pessoais</string>
+    <string name="profile_goals_subtitle">Suas metas a serem atingidas!</string>
+    <string name="profile_goals_add_desc">Adicionar Meta</string>
+    <string name="profile_goals_label_current">Atual:</string>
+    <string name="profile_goals_label_target">Meta:</string>
+    <string name="profile_goals_empty">Nenhuma meta definida ainda.</string>
+    <string name="profile_goals_filter_empty">Nenhuma meta encontrada para este filtro.</string>
+    <string name="profile_goals_filter_all">Todas</string>
+    <string name="profile_goals_label_goal">Meta</string>
+    <string name="profile_goals_label_distance_current">Distância atual</string>
+    <string name="profile_goals_label_weight_current">Peso atual</string>
+    <string name="profile_goals_label_current_simple">Atual</string>
+    <string name="profile_goals_button_finish">Finalizar</string>
+    <string name="profile_goals_button_delete">Excluir</string>
+    <string name="profile_goal_delete_description">Excluir meta</string>
+
+    <!-- Support Strings -->
+    <string name="support_title">Ajuda e suporte</string>
+    <string name="support_description">Estamos aqui para te ajudar!\nEscolha uma opção ou envie um e-mail para nossa equipe.</string>
+    <string name="support_option_email_title">Enviar e-mail</string>
+    <string name="support_option_email_desc">Tire suas dúvidas ou relate um problema.</string>
+    <string name="support_option_workouts_title">Sugerir novos treinos</string>
+    <string name="support_option_workouts_desc">Tem uma ideia? Conte pra gente!</string>
+    <string name="support_option_faq_title">Dúvidas frequentes</string>
+    <string name="support_option_faq_desc">Veja as perguntas mais comuns.</string>
+    <string name="support_option_tutorials_title">Tutoriais</string>
+    <string name="support_option_tutorials_desc">Aprenda a usar o app.</string>
+
+    <string name="support_email_title">Enviar e-mail</string>
+    <string name="support_email_description">Preencha os campos abaixo e nos conte como podemos te ajudar.</string>
+    <string name="support_email_label_subject">Título</string>
+    <string name="support_email_placeholder_subject">Selecione um assunto</string>
+    <string name="support_email_label_message">Mensagem</string>
+    <string name="support_email_placeholder_message">Escreva sua mensagem aqui...</string>
+    <string name="support_email_button_send">Enviar</string>
+    <string name="support_email_message_counter_format">%1$d/1000</string>
+    <string name="support_email_success">E-mail enviado com sucesso!</string>
+    <string name="support_email_error">Erro ao enviar e-mail. Tente novamente.</string>
+
+    <string name="email_topic_feedback">Feedback</string>
+    <string name="email_topic_bug">Bug encontrado</string>
+    <string name="email_topic_feature">Proposta de funcionalidade</string>
+    <string name="email_topic_doubts">Dúvidas gerais</string>
+    <string name="email_topic_other">Outro motivo</string>
+
+    <string name="suggestion_workouts_title">Sugerir novos treinos</string>
+    <string name="suggestion_workouts_label_category">Categoria</string>
+    <string name="suggestion_workouts_placeholder_category">Selecione uma categoria</string>
+    <string name="suggestion_workouts_label_description">Descrição da sugestão</string>
+    <string name="suggestion_workouts_placeholder_description">Descreva sua sugestão aqui...</string>
+    <string name="suggestion_workouts_button_send">Enviar sugestão</string>
+    <string name="suggestion_workouts_success">Sugestão enviada com sucesso!</string>
+
+    <string name="suggestion_category_new_workout">Novo tipo de treino</string>
+    <string name="suggestion_category_new_exercise">Novo exercício</string>
+    <string name="suggestion_category_app_feature">Nova funcionalidade</string>
+    <string name="suggestion_category_other">Outra sugestão</string>
+
+    <!-- FAQ Strings -->
+    <string name="faq_title">Dúvidas frequentes</string>
+    <string name="faq_search_placeholder">Buscar uma pergunta...</string>
+    <string name="faq_section_title">Principais dúvidas</string>
+    <string name="faq_q1">Como criar uma conta?</string>
+    <string name="faq_a1">Para criar uma conta, basta clicar em "Cadastre-se" na tela inicial, preencher seus dados e confirmar.</string>
+    <string name="faq_q2">Como registrar meu treino?</string>
+    <string name="faq_a2">Na aba "Treino", selecione uma ficha de treino e clique em "Iniciar Treino". Registre suas cargas e repetições em cada série e clique em finalizar.</string>
+    <string name="faq_q3">Posso editar ou excluir um treino?</string>
+    <string name="faq_a3">Sim! Na tela de detalhes do treino (Preview), você encontrará ícones de lápis para editar e de lixeira para excluir.</string>
+    <string name="faq_q4">O app funciona sem internet?</string>
+    <string name="faq_a4">Sim, o EvoFit funciona offline para você treinar sem interrupções. Seus dados serão sincronizados quando você se conectar novamente.</string>
+    <string name="faq_q5">Como mudar meu objetivo?</string>
+    <string name="faq_a5">Vá em Perfil -> Metas Pessoais. Lá você pode editar suas metas atuais ou adicionar novas metas para acompanhar seu progresso.</string>
+    <string name="faq_q6">O que significa cada grupo muscular?</string>
+    <string name="faq_a6">Os exercícios são categorizados para ajudar no seu equilíbrio muscular. Peito, costas, pernas, ombros e braços ajudam a organizar sua rotina.</string>
+
+    <!-- About App Strings -->
+    <string name="about_title">Sobre o app</string>
+    <string name="about_app_name">EvoFit</string>
+    <string name="about_slogan">Seu treino, seu progresso</string>
+    <string name="about_description">O EvoFit é um aplicativo criado para te ajudar a manter a constância nos seus treinos, registrando evolução de carga, metas e histórico corporal.</string>
+    <string name="about_option_version">Versão do app</string>
+    <string name="about_option_developer">Desenvolvedor</string>
+    <string name="about_developer_name">GuaraCode</string>
+    <string name="about_option_terms">Termos de uso</string>
+    <string name="about_option_privacy">Política de privacidade</string>
+    <string name="about_app_version">1.0.0</string>
+
+    <!-- Authentication Strings -->
+    <string name="login_title">EvoFit</string>
+    <string name="login_subtitle">Entre para continuar acompanhando sua evolução diária.</string>
+    <string name="login_welcome_title">Bem-vindo de volta</string>
+    <string name="login_welcome_subtitle">Continue de onde parou na sua evolução.</string>
+    <string name="login_label_email">E-mail</string>
+    <string name="login_placeholder_email">Seu e-mail cadastrado</string>
+    <string name="login_label_password">Senha</string>
+    <string name="login_placeholder_password">Digite sua senha cadastrada</string>
+    <string name="login_forgot_password">Esqueci minha senha</string>
+    <string name="login_button_enter">Entrar</string>
+    <string name="login_no_account">Não possui uma conta?</string>
+    <string name="login_sign_up">Cadastre-se</string>
+    <string name="login_content_desc_hide_password">Ocultar senha</string>
+    <string name="login_content_desc_show_password">Mostrar senha</string>
+    <string name="login_or_continue_with">ou continue com</string>
+    <string name="login_google">Google</string>
+    <string name="login_apple">Apple</string>
+    <string name="login_content_desc_google">Entrar com Google</string>
+    <string name="login_content_desc_apple">Entrar com Apple</string>
+
+    <string name="register_title">Cadastre-se</string>
+    <string name="register_subtitle">Crie sua conta para começar sua jornada no EvoFit.</string>
+    <string name="register_button_confirm">Criar Conta</string>
+    <string name="register_already_have_account">Já possui uma conta?</string>
+    <string name="register_login">Entrar</string>
+    <string name="register_error_generic">Ocorreu um erro ao realizar o cadastro.</string>
+    <string name="register_success">Conta criada com sucesso!</string>
+    <string name="register_label_name">NOME</string>
+    <string name="register_placeholder_name">Seu nome</string>
+    <string name="register_label_confirm_password">Confirmar Senha</string>
+    <string name="register_placeholder_confirm_password">Confirme sua senha</string>
+    <string name="register_terms_agree_prefix">Eu concordo com os</string>
+    <string name="register_terms_of_use">Termos de Uso</string>
+    <string name="register_terms_and">e</string>
+    <string name="register_privacy_policy">Política de Privacidade</string>
+    <string name="register_error_passwords_dont_match">As senhas não coincidem.</string>
+    <string name="register_error_terms_required">É necessário aceitar os Termos de Uso e a Política de Privacidade.</string>
+
+    <string name="pre_login_title">Bem-vindo(a) ao\nseu novo melhor.</string>
+    <string name="pre_login_subtitle">Treinos personalizados, evolução real e resultados de verdade.</string>
+    <string name="pre_login_button_start">Começar</string>
+    <string name="pre_login_content_desc_logo">Logo EvoFit</string>
+
+    <string name="forgot_password_title">E-mail enviado!</string>
+    <string name="forgot_password_subtitle">Verifique seu e-mail %1$s para redefinir sua senha.</string>
+    <string name="forgot_password_button_continue">Seguir para o Login</string>
+    <string name="forgot_password_back_desc">Voltar</string>
+    <string name="forgot_password_content_desc_illustration">Ilustração de recuperação de senha</string>
+
+    <string name="recover_password_title">Recuperar senha</string>
+    <string name="recover_password_subtitle">Digite seu e-mail para receber o link de recuperação.</string>
+    <string name="recover_password_button_send">Enviar link</string>
+    <string name="recover_password_back_desc">Voltar</string>
+    <string name="recover_password_error_invalid_email">Informe um e-mail válido.</string>
+
+    <!-- Workout Strings -->
+    <string name="main_workout_greeting">Olá, %1$s</string>
+    <string name="main_workout_subtitle">Bora treinar?</string>
+    <string name="main_workout_stats_total_label">Treinos</string>
+    <string name="main_workout_stats_week_label">Esta semana</string>
+    <string name="main_workout_tab_my_workouts">Meus treinos</string>
+    <string name="main_workout_tab_history">Histórico</string>
+    <string name="main_workout_empty_workouts">Você não tem treinos criados</string>
+    <string name="main_workout_empty_history">Você não tem treinos recentes</string>
+    <string name="main_workout_section_title">MEUS TREINOS</string>
+    <string name="main_workout_active_session_title">TREINO EM ANDAMENTO</string>
+    <string name="main_workout_active_session_resume">Toque para continuar</string>
+    <string name="main_workout_exercise_count">%1$d exercícios</string>
+    <string name="main_workout_series_count">%1$d séries</string>
+    <string name="main_workout_exercise_series_format">%1$s · %2$s</string>
+    <string name="main_workout_new_workout_desc">Novo Treino</string>
+    <string name="main_workout_drag_handle_desc">Arrastar</string>
+    <string name="main_workout_offline_sync_warning">Sem conexão para o backup remoto</string>
+
+    <string name="configure_workout_title">Configurar (%1$d/%2$d)</string>
+    <string name="configure_workout_next">Próximo</string>
+    <string name="configure_workout_finish">Finalizar</string>
+    <string name="configure_workout_add_set">Adicionar série</string>
+    <string name="configure_workout_header_sets">%1$d séries</string>
+    <string name="configure_workout_col_set">Série</string>
+    <string name="configure_workout_col_weight">Peso (kg)</string>
+    <string name="configure_workout_col_reps">Reps</string>
+    <string name="configure_workout_col_distance">Distância (km)</string>
+    <string name="configure_workout_col_time">Tempo (min)</string>
+    <string name="configure_workout_col_reps_only">Repetições</string>
+
+    <string name="new_workout_title">Novo Treino</string>
+    <string name="new_workout_select_group">Selecione o grupo muscular</string>
+
+    <string name="workout_preview_exercises">Exercícios</string>
+    <string name="workout_preview_sets">Séries</string>
+    <string name="workout_preview_back_desc">Voltar</string>
+    <string name="workout_preview_edit_desc">Editar treino</string>
+    <string name="workout_preview_delete_desc">Excluir treino</string>
+    <string name="workout_delete_dialog_title">Excluir treino?</string>
+    <string name="workout_delete_dialog_message">Essa ação não pode ser desfeita. Tem certeza que deseja excluir o treino?</string>
+    <string name="workout_delete_dialog_confirm">Excluir</string>
+    <string name="workout_delete_dialog_cancel">Cancelar</string>
+    <string name="workout_edit_blocked_dialog_title">Treino em andamento</string>
+    <string name="workout_edit_blocked_dialog_message">Este treino está em andamento e não pode ser editado no momento.</string>
+    <string name="workout_edit_blocked_dialog_confirm">Entendi</string>
+    <string name="workout_delete_blocked_dialog_title">Treino em andamento</string>
+    <string name="workout_delete_blocked_dialog_message">Este treino está em andamento e não pode ser excluído no momento.</string>
+    <string name="workout_delete_blocked_dialog_confirm">Entendi</string>
+    <string name="workout_preview_exercises_count">%1$d exercícios</string>
+    <string name="workout_preview_start_training">Iniciar Treino</string>
+    <string name="workout_preview_unknown_exercise">Exercício</string>
+
+    <string name="workout_start_status">Em andamento · %1$d/%2$d séries</string>
+    <string name="workout_start_back_desc">Voltar</string>
+    <string name="workout_start_exercise_progress">%1$d/%2$d séries</string>
+    <string name="workout_start_finish_button">Finalizar Treino</string>
+    <string name="workout_start_expand_collapse_desc">Expandir/Colapsar</string>
+    <string name="workout_start_column_set">Série</string>
+    <string name="workout_start_column_weight">Peso</string>
+    <string name="workout_start_column_reps">Reps</string>
+    <string name="workout_start_column_ok">OK</string>
+    <string name="workout_start_weight_kg">%1$skg</string>
+
+    <string name="workout_finish_dialog_title">Finalizar Treino?</string>
+    <string name="workout_finish_dialog_message">Você concluiu %1$d de %2$d exercícios. Deseja finalizar o treino mesmo assim?</string>
+    <string name="workout_finish_dialog_confirm">Finalizar</string>
+    <string name="workout_finish_dialog_cancel">Continuar Treinando</string>
+    <string name="workout_active_session_dialog_title">Treino em andamento</string>
+    <string name="workout_active_session_dialog_message">Você já tem um treino em andamento. Ao iniciar este treino, o progresso anterior será descartado.</string>
+    <string name="workout_active_session_dialog_confirm">Iniciar mesmo assim</string>
+    <string name="workout_active_session_dialog_cancel">Cancelar</string>
+
+    <string name="workout_cancel_dialog_title">Sair sem salvar?</string>
+    <string name="workout_cancel_dialog_description">Seu progresso atual na ficha de treino não será registrado no seu histórico.</string>
+    <string name="workout_cancel_dialog_confirm">Sair</string>
+    <string name="workout_cancel_dialog_dismiss">Continuar treinando</string>
+
+    <string name="workout_resume_title">Treino criado!</string>
+    <string name="workout_resume_subtitle">%1$s está pronto para uso.</string>
+    <string name="workout_done_resume_subtitle">Bom trabalho! Seu treino %1$s foi registrado.</string>
+    <string name="workout_resume_label_summary">RESUMO</string>
+    <string name="workout_resume_label_exercises">Exercícios</string>
+    <string name="workout_resume_label_sets">Séries</string>
+    <string name="workout_resume_label_created_at">Criado em</string>
+    <string name="workout_resume_label_finished_at">Finalizado em</string>
+    <string name="workout_resume_label_duration">Duração</string>
+    <string name="workout_resume_value_sets_format">%1$d de %2$d</string>
+    <string name="workout_resume_updated_title">Treino atualizado!</string>
+    <string name="workout_resume_updated_subtitle">Seu treino %1$s foi configurado com sucesso.</string>
+    <string name="workout_resume_cancelled_title">Treino cancelado!</string>
+    <string name="workout_resume_cancelled_subtitle">Seu treino %1$s foi finalizado sem ser registrado.</string>
+    <string name="workout_resume_done_title">Treino finalizado!</string>
+    <string name="workout_resume_button_confirm">Entendido</string>
+
+    <!-- Generic Labels -->
+    <string name="confirm">Confirmar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="edit">Editar</string>
+    <string name="new_workout_back_desc">Voltar</string>
+</resources>
