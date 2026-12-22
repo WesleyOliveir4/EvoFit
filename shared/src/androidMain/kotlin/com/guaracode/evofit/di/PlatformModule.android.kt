@@ -14,7 +14,11 @@ import okio.Path.Companion.toPath
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
+import com.guaracode.evofit.core.monitoring.CrashReporter
+import com.guaracode.evofit.core.monitoring.FirebaseCrashReporter
+
 actual val platformDataModule = module {
+    single<CrashReporter> { FirebaseCrashReporter() }
     single<SupportRepository> { SupportRepositoryImpl(androidContext(), get()) }
     single<ConnectivityObserver> { NetworkConnectivityObserver(androidContext()) }
     single { GoogleSignInHandler(androidContext()) }

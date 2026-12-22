@@ -179,7 +179,7 @@ fun WorkoutContent(
                 verticalArrangement = Arrangement.spacedBy(Dimens.SpacingMediumSmall)
             ) {
                 item {
-                    Spacer(modifier = Modifier.height(Dimens.SectionSpacing))
+                    Spacer(modifier = Modifier.height(Dimens.ScreenPaddingVertical))
                     HeaderSection(
                         userName = userName,
                         isSyncing = isSyncing,

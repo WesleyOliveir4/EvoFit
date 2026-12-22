@@ -1,7 +1,5 @@
 package com.guaracode.evofit.di
 
-import com.guaracode.evofit.core.monitoring.CrashReporter
-import com.guaracode.evofit.core.monitoring.NoOpCrashReporter
 import com.guaracode.evofit.data.datasource.*
 import com.guaracode.evofit.data.local.AppDatabase
 import com.guaracode.evofit.data.local.session.SessionManager
@@ -72,7 +70,6 @@ import dev.gitlive.firebase.firestore.firestore
 import org.koin.dsl.module
 
 val dataModule = module {
-    single<CrashReporter> { NoOpCrashReporter() }
     single { get<AppDatabase>().userDao() }
     single { get<AppDatabase>().weightHistoryDao() }
     single { SessionManager(get()) }

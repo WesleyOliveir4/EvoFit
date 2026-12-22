@@ -50,7 +50,11 @@ android {
         versionName = getPublishVersionName()
 
         resValue("string", "app_description", getPublishAppDescription())
+        resValue("string", "about_app_version", getPublishVersionName())
+        resValue("string", "version_name", getPublishVersionName())
         buildConfigField("String", "APP_DESCRIPTION", "\"${getPublishAppDescription()}\"")
+        buildConfigField("String", "VERSION_NAME", "\"${getPublishVersionName()}\"")
+        buildConfigField("int", "VERSION_CODE", "${getPublishVersionCode()}")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

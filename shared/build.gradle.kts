@@ -88,6 +88,7 @@ kotlin {
             implementation(libs.androidx.credentials.play)
             implementation(libs.googleid)
             implementation(libs.firebase.auth)
+            implementation(libs.firebase.crashlytics)
             implementation(libs.androidx.core.splashscreen)
             implementation(libs.coil.compose)
             implementation(compose.uiTooling)

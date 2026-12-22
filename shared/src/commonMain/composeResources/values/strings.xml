@@ -242,7 +242,7 @@
     <string name="about_developer_name">GuaraCode</string>
     <string name="about_option_terms">Termos de uso</string>
     <string name="about_option_privacy">Política de privacidade</string>
-    <string name="about_app_version">1.0.0</string>
+    <string name="about_app_version">2.1.0</string>
 
     <!-- Authentication Strings -->
     <string name="login_title">EvoFit</string>

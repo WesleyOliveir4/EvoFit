@@ -19,8 +19,12 @@ import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSUserDomainMask
 
+import com.guaracode.evofit.core.monitoring.CrashReporter
+import com.guaracode.evofit.core.monitoring.NoOpCrashReporter
+
 @OptIn(ExperimentalForeignApi::class)
 actual val platformDataModule = module {
+    single<CrashReporter> { NoOpCrashReporter() }
     single<SupportRepository> { SupportRepositoryImpl(get()) }
     single<ConnectivityObserver> { NetworkConnectivityObserver() }
     single { GoogleSignInHandler() }
