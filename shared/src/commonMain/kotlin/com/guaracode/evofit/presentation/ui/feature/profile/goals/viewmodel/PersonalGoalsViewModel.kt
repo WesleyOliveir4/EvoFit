@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.guaracode.evofit.domain.model.MuscleGroupType
 import com.guaracode.evofit.domain.model.UserGoal
-import com.guaracode.evofit.domain.model.UserOnboardingData
-import com.guaracode.evofit.domain.repository.OnboardingRepository
+import com.guaracode.evofit.domain.model.UserProfile
+import com.guaracode.evofit.domain.repository.UserRepository
 import com.guaracode.evofit.domain.usecase.GetExercisesByGroupUseCase
 import com.guaracode.evofit.domain.usecase.GetMuscleGroupsUseCase
 import com.guaracode.evofit.domain.usecase.GetUserIdUseCase
@@ -54,7 +54,7 @@ class PersonalGoalsViewModel(
     private val getUserIdUseCase: GetUserIdUseCase,
     private val getActiveUserGoalsUseCase: GetActiveUserGoalsUseCase,
     private val calculateGoalProgressUseCase: CalculateGoalProgressUseCase,
-    private val onboardingRepository: OnboardingRepository,
+    private val userRepository: UserRepository,
     private val getMuscleGroupsUseCase: GetMuscleGroupsUseCase,
     private val getExercisesByGroupUseCase: GetExercisesByGroupUseCase,
     private val tracker: PersonalGoalsTracker
@@ -151,20 +151,19 @@ class PersonalGoalsViewModel(
     fun addGoal(goal: UserGoal) {
         tracker.trackGoalAdded(goal::class.simpleName ?: "UserGoal")
         viewModelScope.launch {
-            val userId = getUserIdUseCase().firstOrNull() ?: return@launch
-            val currentData = onboardingRepository.getUserData().firstOrNull()
-            val updatedData = currentData?.copy(
-                goals = currentData.goals + goal
-            ) ?: UserOnboardingData(goals = listOf(goal))
+            val currentProfile = userRepository.getUserProfile().firstOrNull()
+            val updatedProfile = currentProfile?.copy(
+                goals = currentProfile.goals + goal
+            ) ?: UserProfile(goals = listOf(goal))
             
-            onboardingRepository.saveUserData(updatedData, userId, true)
+            userRepository.updateUserProfile(updatedProfile)
         }
     }
 
     fun deleteGoal(goalId: String) {
         tracker.trackGoalDeleted(goalId)
         viewModelScope.launch {
-            onboardingRepository.deleteGoal(goalId)
+            userRepository.deleteGoal(goalId)
         }
     }
 }

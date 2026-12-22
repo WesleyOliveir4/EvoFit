@@ -231,7 +231,13 @@ class OnboardingRepositoryImpl(
             timestamp = Clock.System.now().toEpochMilliseconds()
         )
         userDataSource.insertWeightUpdate(entity)
-        triggerBackgroundSync(userId)
+        scope.launch {
+            try {
+                userRemoteDataSource.saveWeightUpdate(userId, entity)
+            } catch (e: Exception) {
+                crashReporter.recordException(e)
+            }
+        }
     }
 
     override fun getWeightHistory(userId: String): Flow<List<WeightUpdate>> {

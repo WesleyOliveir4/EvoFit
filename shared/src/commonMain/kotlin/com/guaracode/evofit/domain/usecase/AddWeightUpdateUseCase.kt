@@ -3,6 +3,7 @@ package com.guaracode.evofit.domain.usecase
 import com.guaracode.evofit.domain.model.WeightUpdate
 import com.guaracode.evofit.domain.repository.AuthRepository
 import com.guaracode.evofit.domain.repository.OnboardingRepository
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.datetime.*
 
 interface AddWeightUpdateUseCase {
@@ -14,7 +15,9 @@ class AddWeightUpdateUseCaseImpl(
     private val authRepository: AuthRepository
 ) : AddWeightUpdateUseCase {
     override suspend fun invoke(weight: String) {
-        val userId = authRepository.getCurrentUserId() ?: return
+        val userId = authRepository.getCurrentUserId()
+            ?: repository.getUserId().firstOrNull()
+            ?: return
         
         val currentInstant = Clock.System.now()
         val localDate = currentInstant.toLocalDateTime(TimeZone.currentSystemDefault()).date

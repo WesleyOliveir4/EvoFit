@@ -10,6 +10,12 @@ import com.guaracode.evofit.domain.usecase.profile.CalculateGoalProgressUseCase
 import com.guaracode.evofit.domain.usecase.profile.CalculateGoalProgressUseCaseImpl
 import com.guaracode.evofit.domain.usecase.profile.GetActiveUserGoalsUseCase
 import com.guaracode.evofit.domain.usecase.profile.GetActiveUserGoalsUseCaseImpl
+import com.guaracode.evofit.domain.usecase.profile.GetUserProfileUseCase
+import com.guaracode.evofit.domain.usecase.profile.GetUserProfileUseCaseImpl
+import com.guaracode.evofit.domain.usecase.profile.UpdateProfilePictureUseCase
+import com.guaracode.evofit.domain.usecase.profile.UpdateProfilePictureUseCaseImpl
+import com.guaracode.evofit.domain.usecase.profile.UpdateUserProfileUseCase
+import com.guaracode.evofit.domain.usecase.profile.UpdateUserProfileUseCaseImpl
 import com.guaracode.evofit.presentation.mapper.AuthErrorMapper
 import com.guaracode.evofit.presentation.ui.feature.authentication.tracking.AuthTracker
 import com.guaracode.evofit.presentation.ui.feature.authentication.tracking.AuthTrackerImpl
@@ -81,6 +87,7 @@ val dataModule = module {
     single<UserRemoteDataSource> { UserRemoteDataSourceImpl(get(), get()) }
     single<WorkoutSessionRepository> { WorkoutSessionRepositoryImpl(get()) }
     single<OnboardingRepository> { OnboardingRepositoryImpl(get(), get(), get(), get(), get(), get(), get()) }
+    single<UserRepository> { UserRepositoryImpl(get(), get(), get(), get()) }
     single<WorkoutRepository> { WorkoutRepositoryImpl(get(), get(), get(), get()) }
     single<ExerciseRepository> { ExerciseRepositoryImpl(get()) }
     single { Firebase.auth }
@@ -147,6 +154,9 @@ val domainModule = module {
     factory<ProcessBodyWeightAnalyticsUseCase> { ProcessBodyWeightAnalyticsUseCaseImpl() }
 
     // Profile Use Cases
+    factory<GetUserProfileUseCase> { GetUserProfileUseCaseImpl(get()) }
+    factory<UpdateUserProfileUseCase> { UpdateUserProfileUseCaseImpl(get()) }
+    factory<UpdateProfilePictureUseCase> { UpdateProfilePictureUseCaseImpl(get()) }
     factory<GetActiveUserGoalsUseCase> { GetActiveUserGoalsUseCaseImpl(get()) }
     factory<CalculateGoalProgressUseCase> { CalculateGoalProgressUseCaseImpl(get(), get()) }
     factory<GenerateFakeWorkoutHistoryUseCase> { GenerateFakeWorkoutHistoryUseCaseImpl(get(), get(), get(), get(), get()) }

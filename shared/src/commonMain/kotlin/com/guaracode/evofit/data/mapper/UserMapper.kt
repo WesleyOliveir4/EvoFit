@@ -7,6 +7,7 @@ import com.guaracode.evofit.data.local.entities.WeightUpdateEntity
 import com.guaracode.evofit.domain.model.MeasurementUnit
 import com.guaracode.evofit.domain.model.UserGoal
 import com.guaracode.evofit.domain.model.UserOnboardingData
+import com.guaracode.evofit.domain.model.UserProfile
 import com.guaracode.evofit.domain.model.WeightUpdate
 import kotlinx.datetime.Clock
 
@@ -91,6 +92,31 @@ fun mapToDomain(user: UserEntity, goals: List<UserGoalEntity>): UserOnboardingDa
         height = user.height,
         profilePictureUri = user.profilePictureUri,
         goals = goals.map { it.toDomain() }
+    )
+}
+
+fun mapToUserProfile(user: UserEntity, goals: List<UserGoalEntity>): UserProfile {
+    return UserProfile(
+        id = user.id,
+        name = user.name,
+        birthDate = user.birthDate,
+        weight = user.weight,
+        height = user.height,
+        profilePictureUri = user.profilePictureUri,
+        goals = goals.map { it.toDomain() }
+    )
+}
+
+fun UserProfile.toEntity(userId: String = id.ifBlank { generateUuid() }, onboardingCompleted: Boolean = true): UserEntity {
+    return UserEntity(
+        id = userId,
+        name = name,
+        birthDate = birthDate,
+        weight = weight,
+        height = height,
+        profilePictureUri = profilePictureUri,
+        onboardingCompleted = onboardingCompleted,
+        updatedAt = Clock.System.now().toEpochMilliseconds()
     )
 }
 

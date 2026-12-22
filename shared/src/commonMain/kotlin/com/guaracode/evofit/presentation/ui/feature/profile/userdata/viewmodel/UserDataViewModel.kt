@@ -2,10 +2,10 @@ package com.guaracode.evofit.presentation.ui.feature.profile.userdata.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.guaracode.evofit.domain.model.UserOnboardingData
+import com.guaracode.evofit.domain.model.UserProfile
 import com.guaracode.evofit.domain.usecase.AddWeightUpdateUseCase
-import com.guaracode.evofit.domain.usecase.CompleteOnboardingUseCase
-import com.guaracode.evofit.domain.usecase.GetOnboardingDataUseCase
+import com.guaracode.evofit.domain.usecase.profile.GetUserProfileUseCase
+import com.guaracode.evofit.domain.usecase.profile.UpdateUserProfileUseCase
 import com.guaracode.evofit.presentation.ui.feature.profile.userdata.state.UserDataUiState
 import com.guaracode.evofit.presentation.ui.feature.profile.userdata.tracking.UserDataTracker
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,8 +15,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class UserDataViewModel(
-    private val getOnboardingDataUseCase: GetOnboardingDataUseCase,
-    private val completeOnboardingUseCase: CompleteOnboardingUseCase,
+    private val getUserProfileUseCase: GetUserProfileUseCase,
+    private val updateUserProfileUseCase: UpdateUserProfileUseCase,
     private val addWeightUpdateUseCase: AddWeightUpdateUseCase,
     private val tracker: UserDataTracker
 ) : ViewModel() {
@@ -24,7 +24,7 @@ class UserDataViewModel(
     private val _uiState = MutableStateFlow(UserDataUiState())
     val uiState: StateFlow<UserDataUiState> = _uiState.asStateFlow()
 
-    private var currentData = UserOnboardingData.empty()
+    private var currentProfile = UserProfile.empty()
 
     init {
         loadUserData()
@@ -33,42 +33,46 @@ class UserDataViewModel(
     private fun loadUserData() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
-            getOnboardingDataUseCase().collect { data ->
-                currentData = data
-                _uiState.update {
-                    it.copy(
-                        name = data.name,
-                        birthDate = data.birthDate,
-                        weight = data.weight,
-                        height = data.height,
-                        isLoading = false
-                    )
+            getUserProfileUseCase().collect { profile ->
+                if (profile != null) {
+                    currentProfile = profile
+                    _uiState.update {
+                        it.copy(
+                            name = profile.name,
+                            birthDate = profile.birthDate,
+                            weight = profile.weight,
+                            height = profile.height,
+                            isLoading = false
+                        )
+                    }
+                } else {
+                    _uiState.update { it.copy(isLoading = false) }
                 }
             }
         }
     }
 
     fun updateUserData(
-        name: String = currentData.name,
-        birthDate: String = currentData.birthDate,
-        weight: String = currentData.weight
+        name: String = currentProfile.name,
+        birthDate: String = currentProfile.birthDate,
+        weight: String = currentProfile.weight
     ) {
-        val weightChanged = weight != currentData.weight && weight.isNotBlank()
+        val weightChanged = weight != currentProfile.weight && weight.isNotBlank()
         tracker.trackUserDataUpdated(weightChanged)
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             
-            if (weight != currentData.weight && weight.isNotBlank()) {
+            if (weight != currentProfile.weight && weight.isNotBlank()) {
                 addWeightUpdateUseCase(weight)
             }
 
-            val updatedData = currentData.copy(
+            val updatedProfile = currentProfile.copy(
                 name = name,
                 birthDate = birthDate,
                 weight = weight
             )
-            completeOnboardingUseCase(updatedData)
+            updateUserProfileUseCase(updatedProfile)
             _uiState.update { it.copy(isLoading = false, isSaved = true) }
         }
     }
