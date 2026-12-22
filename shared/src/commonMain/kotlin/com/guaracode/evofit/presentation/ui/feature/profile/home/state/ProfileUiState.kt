@@ -10,5 +10,6 @@ data class ProfileUiState(
     val height: String = "",
     val profilePictureUri: String? = null,
     val isLoading: Boolean = false,
+    val isUpdatingPhoto: Boolean = false,
     val isLoggedOut: Boolean = false
 )

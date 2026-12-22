@@ -91,6 +91,7 @@ fun ProfileHomeScreen(
         userWeight = uiState.weight,
         userHeight = uiState.height.ifEmpty { "--" },
         profileImageUrl = uiState.profilePictureUri ?: "",
+        isUpdatingPhoto = uiState.isUpdatingPhoto,
         isDeveloperMenuEnabled = isDeveloperMenuEnabled,
         onNavigate = onNavigate,
         onUserDataClick = onUserDataClick,
@@ -148,6 +149,7 @@ fun ProfileHomeScreenContent(
     userWeight: String,
     userHeight: String,
     profileImageUrl: String,
+    isUpdatingPhoto: Boolean = false,
     isDeveloperMenuEnabled: Boolean = getPlatform().isDebug,
     onNavigate: (String) -> Unit,
     onUserDataClick: () -> Unit,
@@ -210,6 +212,7 @@ fun ProfileHomeScreenContent(
                 weight = "$userWeight kg",
                 height = "$userHeight m",
                 profileImageUrl = profileImageUrl,
+                isUpdatingPhoto = isUpdatingPhoto,
                 onImageClick = onImageClick
             )
 

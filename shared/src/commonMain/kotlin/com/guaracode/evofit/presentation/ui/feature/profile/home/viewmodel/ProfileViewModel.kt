@@ -9,18 +9,14 @@ import com.guaracode.evofit.domain.usecase.NukeUserDataUseCase
 import com.guaracode.evofit.domain.usecase.SaveOnboardingDataUseCase
 import com.guaracode.evofit.presentation.ui.feature.profile.home.state.ProfileUiState
 import com.guaracode.evofit.presentation.ui.feature.profile.home.tracking.ProfileHomeTracker
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class ProfileViewModel(
     private val getOnboardingDataUseCase: GetOnboardingDataUseCase,
     private val logoutUseCase: LogoutUseCase,
@@ -30,30 +26,31 @@ class ProfileViewModel(
 ) : ViewModel() {
 
     private val _isLoggedOut = MutableStateFlow(false)
+    private val _isUpdatingPhoto = MutableStateFlow(false)
 
-    val uiState: StateFlow<ProfileUiState> = _isLoggedOut
-        .flatMapLatest { isLoggedOut ->
-            if (isLoggedOut) {
-                flow { emit(ProfileUiState(isLoggedOut = true)) }
-            } else {
-                getOnboardingDataUseCase().map { userData ->
-                    println("EvoFit_Profile: ProfileViewModel collected userData, profilePictureUri = ${userData?.profilePictureUri}")
-                    ProfileUiState(
-                        name = getFirstName(userData?.name ?: ""),
-                        birthDate = userData?.birthDate ?: "",
-                        weight = userData?.weight ?: "",
-                        height = userData?.height ?: "",
-                        profilePictureUri = userData?.profilePictureUri,
-                        isLoading = false
-                    )
-                }
-            }
+    val uiState: StateFlow<ProfileUiState> = combine(
+        getOnboardingDataUseCase(),
+        _isLoggedOut,
+        _isUpdatingPhoto
+    ) { userData, isLoggedOut, isUpdating ->
+        if (isLoggedOut) {
+            ProfileUiState(isLoggedOut = true)
+        } else {
+            ProfileUiState(
+                name = getFirstName(userData?.name ?: ""),
+                birthDate = userData?.birthDate ?: "",
+                weight = userData?.weight ?: "",
+                height = userData?.height ?: "",
+                profilePictureUri = userData?.profilePictureUri,
+                isLoading = false,
+                isUpdatingPhoto = isUpdating
+            )
         }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.Lazily,
-            initialValue = ProfileUiState(isLoading = true)
-        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = ProfileUiState(isLoading = true)
+    )
 
     private fun getFirstName(fullName: String): String {
         return fullName.trim().split("\\s+".toRegex()).firstOrNull() ?: fullName
@@ -63,11 +60,16 @@ class ProfileViewModel(
         println("EvoFit_Profile: updateProfilePicture called with uri: $uri")
         tracker.trackProfilePictureUpdated()
         viewModelScope.launch {
-            val currentData = getOnboardingDataUseCase().first()
-            val updatedData = currentData?.copy(profilePictureUri = uri) ?: UserOnboardingData(profilePictureUri = uri)
-            println("EvoFit_Profile: saving onboarding data with profilePictureUri: ${updatedData.profilePictureUri}")
-            saveOnboardingDataUseCase(updatedData)
-            println("EvoFit_Profile: onboarding data saved successfully")
+            _isUpdatingPhoto.value = true
+            try {
+                val currentData = getOnboardingDataUseCase().first()
+                val updatedData = currentData?.copy(profilePictureUri = uri) ?: UserOnboardingData(profilePictureUri = uri)
+                println("EvoFit_Profile: saving onboarding data with profilePictureUri: ${updatedData.profilePictureUri}")
+                saveOnboardingDataUseCase(updatedData)
+                println("EvoFit_Profile: onboarding data saved successfully")
+            } finally {
+                _isUpdatingPhoto.value = false
+            }
         }
     }
 

@@ -5,6 +5,10 @@
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
+# FileProvider rules to prevent stripping or obfuscating Provider classes and meta-data
+-keep class com.guaracode.evofit.utils.EvoFitFileProvider { *; }
+-keep class androidx.core.content.FileProvider { *; }
+
 # If your project uses WebView with JS, uncomment the following
 # and specify the fully qualified class name to the JavaScript interface
 # class:
